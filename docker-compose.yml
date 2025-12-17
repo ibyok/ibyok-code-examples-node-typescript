@@ -1,0 +1,134 @@
+services:
+  # Main demo - runs all examples with a single command
+  # Usage: docker compose up --build
+  # For debugging: IBYOK_DEBUG=1 docker compose up --build
+  # For specific environment: IBYOK_ENV=development docker compose up --build
+  # After code changes: docker compose build --no-cache && docker compose up
+  demo:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_DEBUG=${IBYOK_DEBUG:-}
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/run-all.ts
+
+  # Debug mode - runs with verbose output
+  # Usage: docker compose build --no-cache debug && docker compose run --rm debug
+  # With environment: IBYOK_ENV=development docker compose run --rm debug
+  debug:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_DEBUG=1
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/run-all.ts
+    profiles:
+      - debug
+
+  # Individual services for running specific examples
+  # Usage: docker compose run --rm <service-name>
+
+  validate-env:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/00-validate-env.ts
+    profiles:
+      - individual
+
+  validate-key:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/01-validate-key.ts
+    profiles:
+      - individual
+
+  key-info:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/02-key-info.ts
+    profiles:
+      - individual
+
+  key-value:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/03-get-key-value.ts
+    profiles:
+      - individual
+
+  mode-guard:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/04-modeinfo-guard.ts
+    profiles:
+      - individual
+
+  usage:
+    build: .
+    env_file:
+      - .env
+    command: npx tsx examples/05-usage-summary.ts
+    profiles:
+      - individual
+
+  openai:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/10-openai-example.ts
+    profiles:
+      - individual
+      - providers
+
+  anthropic:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/11-anthropic-example.ts
+    profiles:
+      - individual
+      - providers
+
+  gemini:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx examples/12-gemini-example.ts
+    profiles:
+      - individual
+      - providers
+
+  # Test environment normalization (dev/development, stage/staging, prod/production)
+  # Usage: docker compose run --rm test-env
+  test-env:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - IBYOK_ENV=${IBYOK_ENV:-}
+    command: npx tsx tests/test-env-normalization.ts
+    profiles:
+      - test

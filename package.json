@@ -1,0 +1,51 @@
+{
+  "name": "ibyok-examples",
+  "version": "0.1.0",
+  "description": "Official Node.js/TypeScript examples for the IBYOK External API",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx examples/run-all.ts",
+    "demo": "tsx examples/run-all.ts",
+    "validate-env": "tsx examples/00-validate-env.ts",
+    "validate-key": "tsx examples/01-validate-key.ts",
+    "key-info": "tsx examples/02-key-info.ts",
+    "key-value": "tsx examples/03-get-key-value.ts",
+    "mode-guard": "tsx examples/04-modeinfo-guard.ts",
+    "usage": "tsx examples/05-usage-summary.ts",
+    "openai": "tsx examples/10-openai-example.ts",
+    "anthropic": "tsx examples/11-anthropic-example.ts",
+    "gemini": "tsx examples/12-gemini-example.ts",
+    "test": "tsx tests/test-env-normalization.ts"
+  },
+  "keywords": [
+    "ibyok",
+    "api-keys",
+    "llm",
+    "openai",
+    "anthropic",
+    "gemini"
+  ],
+  "author": "IBYOK",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ibyok/ibyok-code-examples-node-typescript.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  },
+  "optionalDependencies": {
+    "openai": "^4.20.0",
+    "@anthropic-ai/sdk": "^0.10.0",
+    "@google/generative-ai": "^0.2.0"
+  }
+}
